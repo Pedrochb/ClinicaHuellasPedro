@@ -1,5 +1,6 @@
 package cesur.dam.huellas.controllers;
 
+import cesur.dam.huellas.common.AppContext;
 import cesur.dam.huellas.common.Dialogos;
 import cesur.dam.huellas.common.SceneNavigator;
 import cesur.dam.huellas.models.Mascota;
@@ -32,6 +33,8 @@ public class MainController implements Initializable {
     @FXML
     private ChoiceBox<String> choiceEspecie;
     @FXML
+    private Button btnVerFicha;
+    @FXML
     private Button btnBaja;
     @FXML
     private TableView<Mascota> tablaMascotas;
@@ -58,6 +61,7 @@ public class MainController implements Initializable {
         cEspecie.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getEspecie()));
         cDueno.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getNombreDueno()));
 
+        btnVerFicha.disableProperty().bind(tablaMascotas.getSelectionModel().selectedItemProperty().isNull());
         btnBaja.disableProperty().bind(tablaMascotas.getSelectionModel().selectedItemProperty().isNull());
 
         cargarEspecies();
@@ -73,6 +77,12 @@ public class MainController implements Initializable {
             } else {
                 lblSeleccion.setText("Seleccionado: " + newSelection.getNombre() + " (" + newSelection.getEspecie()
                         + ") - Propietario: " + newSelection.getNombreDueno());
+            }
+        });
+
+        tablaMascotas.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                verFicha(null);
             }
         });
     }
@@ -101,6 +111,17 @@ public class MainController implements Initializable {
     @FXML
     public void nuevaMascota(ActionEvent actionEvent) {
         SceneNavigator.navigateToInjection("alta-view.fxml", "Clínica Huellas - Alta de nueva mascota");
+    }
+
+    @FXML
+    public void verFicha(ActionEvent actionEvent) {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            return;
+        }
+        AppContext.getInstance().put("mascota", seleccionada);
+        SceneNavigator.navigateToInjection("ficha-view.fxml",
+                "Clínica Huellas - Ficha de Mascota [ID: " + seleccionada.getCodigo() + "]");
     }
 
     @FXML

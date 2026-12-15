@@ -45,6 +45,7 @@
                 <HBox alignment="CENTER_RIGHT" spacing="10.0">
                     <children>
                         <Button fx:id="btnBaja" mnemonicParsing="false" onAction="#bajaMascota" styleClass="button-secondary" text="Baja Mascota" />
+                        <Button fx:id="btnVerFicha" mnemonicParsing="false" onAction="#verFicha" text="Ver Ficha / Detalle" />
                         <Button mnemonicParsing="false" fx:id="btnNueva" onAction="#nuevaMascota" styleClass="button-accent" text="+ Nueva Mascota" />
                     </children>
                 </HBox>
