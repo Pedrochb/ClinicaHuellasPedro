@@ -1,6 +1,7 @@
 package cesur.dam.huellas.controllers;
 
 import cesur.dam.huellas.common.Dialogos;
+import cesur.dam.huellas.common.SceneNavigator;
 import cesur.dam.huellas.models.Mascota;
 import cesur.dam.huellas.service.ClinicaService;
 import javafx.beans.property.SimpleStringProperty;
@@ -95,6 +96,11 @@ public class MainController implements Initializable {
             panelEspecies.getChildren().add(chip);
         }
         lblTotalMascotas.setText("Total Mascotas: " + service.getMascotas().size());
+    }
+
+    @FXML
+    public void nuevaMascota(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Clínica Huellas - Alta de nueva mascota");
     }
 
     @FXML
