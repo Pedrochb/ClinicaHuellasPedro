@@ -14,12 +14,18 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.FlowPane;
 
 import java.net.URL;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
 
+    @FXML
+    private FlowPane panelEspecies;
+    @FXML
+    private Label lblTotalMascotas;
     @FXML
     private TextField txtBuscar;
     @FXML
@@ -55,6 +61,7 @@ public class MainController implements Initializable {
 
         cargarEspecies();
         refrescarTabla();
+        refrescarResumen();
 
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> refrescarTabla());
         choiceEspecie.valueProperty().addListener((observable, oldValue, newValue) -> refrescarTabla());
@@ -80,6 +87,16 @@ public class MainController implements Initializable {
         lblVisibles.setText("Total visibles: " + tablaMascotas.getItems().size() + " de " + service.getMascotas().size());
     }
 
+    private void refrescarResumen() {
+        panelEspecies.getChildren().clear();
+        for (Map.Entry<String, Integer> entrada : service.contarPorEspecie().entrySet()) {
+            Label chip = new Label(entrada.getKey() + ": " + entrada.getValue());
+            chip.getStyleClass().add("chip");
+            panelEspecies.getChildren().add(chip);
+        }
+        lblTotalMascotas.setText("Total Mascotas: " + service.getMascotas().size());
+    }
+
     @FXML
     public void bajaMascota(ActionEvent actionEvent) {
         Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
@@ -100,6 +117,7 @@ public class MainController implements Initializable {
             choiceEspecie.setValue(especieActual);
         }
         refrescarTabla();
+        refrescarResumen();
         Dialogos.aviso(Alert.AlertType.INFORMATION, "Mascota dada de baja correctamente.");
     }
 }
