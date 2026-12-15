@@ -22,6 +22,15 @@
             <children>
                 <Label styleClass="title" text="Gestión de mascotas y visitas" />
 
+                <Label styleClass="subtitle" text="Búsqueda y acciones" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="txtBuscar" promptText="Buscar por nombre..." HBox.hgrow="ALWAYS" />
+                        <Label text="Especie:" />
+                        <ChoiceBox fx:id="choiceEspecie" prefWidth="140.0" />
+                    </children>
+                </HBox>
+
                 <Label styleClass="subtitle" text="Listado de mascotas" />
                 <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">
                     <columns>
