@@ -2,6 +2,7 @@ package cesur.dam.huellas.controllers;
 
 import cesur.dam.huellas.common.AppContext;
 import cesur.dam.huellas.common.Dialogos;
+import cesur.dam.huellas.common.Formato;
 import cesur.dam.huellas.common.SceneNavigator;
 import cesur.dam.huellas.models.Mascota;
 import cesur.dam.huellas.service.ClinicaService;
@@ -28,6 +29,10 @@ public class MainController implements Initializable {
     private FlowPane panelEspecies;
     @FXML
     private Label lblTotalMascotas;
+    @FXML
+    private Label lblTotalVisitas;
+    @FXML
+    private Label lblTotalFacturado;
     @FXML
     private TextField txtBuscar;
     @FXML
@@ -106,6 +111,8 @@ public class MainController implements Initializable {
             panelEspecies.getChildren().add(chip);
         }
         lblTotalMascotas.setText("Total Mascotas: " + service.getMascotas().size());
+        lblTotalVisitas.setText(String.valueOf(service.totalVisitas()));
+        lblTotalFacturado.setText(Formato.euros(service.totalFacturado()));
     }
 
     @FXML

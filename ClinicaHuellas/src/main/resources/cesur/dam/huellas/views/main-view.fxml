@@ -31,6 +31,18 @@
                                 <Label fx:id="lblTotalMascotas" styleClass="negrita" text="Total Mascotas: 0" />
                             </children>
                         </VBox>
+                        <VBox alignment="CENTER" spacing="4.0" styleClass="card" minWidth="150.0">
+                            <children>
+                                <Label text="Total Visitas" />
+                                <Label fx:id="lblTotalVisitas" styleClass="cifra" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="4.0" styleClass="card" minWidth="170.0">
+                            <children>
+                                <Label text="Total Facturado" />
+                                <Label fx:id="lblTotalFacturado" styleClass="cifra" text="0,00 €" />
+                            </children>
+                        </VBox>
                     </children>
                 </HBox>
 
