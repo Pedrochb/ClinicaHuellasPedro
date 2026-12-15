@@ -30,6 +30,11 @@
                         <ChoiceBox fx:id="choiceEspecie" prefWidth="140.0" />
                     </children>
                 </HBox>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnBaja" mnemonicParsing="false" onAction="#bajaMascota" styleClass="button-secondary" text="Baja Mascota" />
+                    </children>
+                </HBox>
 
                 <Label styleClass="subtitle" text="Listado de mascotas" />
                 <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">
@@ -44,6 +49,7 @@
                 </TableView>
                 <HBox alignment="CENTER_LEFT">
                     <children>
+                        <Label fx:id="lblSeleccion" text="Ninguna mascota seleccionada" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Label fx:id="lblVisibles" text="Total visibles: 0 de 0" />
                     </children>
