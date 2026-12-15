@@ -1,0 +1,128 @@
+.root-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-focus-color: #F28C28;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #222222;
+}
+
+.label.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D6B;
+}
+
+.label.subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.label.negrita {
+    -fx-font-weight: bold;
+}
+
+.label.cifra {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D6B;
+}
+
+.label.error {
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+    -fx-background-color: #FDE3C8;
+    -fx-padding: 2 8 2 8;
+}
+
+.label.chip {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #2E7D6B;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+}
+
+.cabecera {
+    -fx-background-color: #2E7D6B;
+    -fx-padding: 8 20 8 20;
+}
+
+.label.cabecera-alumno {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: #EFEFEF;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14 10 14;
+}
+
+.total-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F28C28;
+    -fx-border-width: 3;
+    -fx-border-radius: 6;
+    -fx-padding: 10 14 10 14;
+}
+
+.button {
+    -fx-background-color: #2E7D6B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #256A5A;
+}
+
+.button-accent {
+    -fx-background-color: #F28C28;
+    -fx-text-fill: #1B1B1B;
+}
+
+.button-accent:hover {
+    -fx-background-color: #DA7B1B;
+}
+
+.button-secondary {
+    -fx-background-color: #E0E0E0;
+    -fx-text-fill: #222222;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #CFCFCF;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #2E7D6B;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background: #F28C28;
+    -fx-background-color: #F28C28;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1B1B1B;
+}
